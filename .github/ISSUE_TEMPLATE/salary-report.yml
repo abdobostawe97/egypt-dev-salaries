@@ -1,0 +1,76 @@
+name: Report a salary
+description: Add one sourced salary row to data/salaries.csv
+title: "salary: <role> (<seniority>)"
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One row per report. Gross monthly pay in EGP. No names, no company names, no email addresses.
+        Every number needs a source: an offer letter, a payslip, a public survey, or your own report.
+  - type: input
+    id: role
+    attributes:
+      label: Role
+      placeholder: Backend Developer
+    validations:
+      required: true
+  - type: dropdown
+    id: seniority
+    attributes:
+      label: Seniority
+      options: [junior, mid, senior, lead, principal]
+    validations:
+      required: true
+  - type: input
+    id: city
+    attributes:
+      label: City the job is based in
+      placeholder: Cairo
+    validations:
+      required: true
+  - type: dropdown
+    id: work_mode
+    attributes:
+      label: Work mode
+      options: [onsite, hybrid, remote]
+    validations:
+      required: true
+  - type: dropdown
+    id: employment
+    attributes:
+      label: Employment
+      options: [full-time, part-time, contract, freelance]
+    validations:
+      required: true
+  - type: input
+    id: salary
+    attributes:
+      label: Gross monthly salary in EGP
+      placeholder: "35000"
+    validations:
+      required: true
+  - type: input
+    id: reported_on
+    attributes:
+      label: Reported in (YYYY-MM)
+      placeholder: 2026-11
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: How is this number known
+      options: [self-reported, offer-letter, payslip, survey, recruiter]
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Source URL (optional)
+      description: If the figure comes from a public survey or posting, link it here.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: Stack, team size, anything useful. No company names and no personal details.

@@ -1,0 +1,34 @@
+{
+    "name": "abdobostawe97/egypt-dev-salaries",
+    "description": "An open, source-cited dataset of developer salaries in Egypt: the CSV format, a validator, and a static site generated from the data.",
+    "type": "project",
+    "license": "MIT",
+    "keywords": [
+        "egypt",
+        "salaries",
+        "developers",
+        "dataset",
+        "open-data"
+    ],
+    "require": {
+        "php": "^8.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "EgyptDevSalaries\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "EgyptDevSalaries\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "validate": "php tools/validate.php",
+        "build": "php tools/build-site.php"
+    }
+}
